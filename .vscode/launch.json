@@ -1,0 +1,21 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "chrome",
+            "request": "launch",
+            "name": "Launch MailAssist Homepage",
+            "file": "${workspaceFolder}/index.html",
+            "runtimeExecutable": "chrome",
+            "runtimeArgs": ["--new-window"]
+        },
+        {
+            "type": "chrome",
+            "request": "launch",
+            "name": "Launch Sign In Page",
+            "file": "${workspaceFolder}/signin.html",
+            "runtimeExecutable": "chrome",
+            "runtimeArgs": ["--new-window"]
+        }
+    ]
+}

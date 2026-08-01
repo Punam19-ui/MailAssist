@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - MailAssist</title>
+    <link rel="stylesheet" href="../shared/dashboard.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="dashboard-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                        <rect width="32" height="32" rx="8" fill="#636fa4"/>
+                        <path d="M7 11h18v10H7V11z" fill="#ffffff"/>
+                        <path d="M7 11l9 6 9-6" stroke="#636fa4" stroke-width="1.5" fill="none"/>
+                    </svg>
+                    <span>MailAssist </span>
+                </div>
+                <div class="header-actions">
+                    <div class="user-info">
+                        <span id="userName">Loading...</span>
+                        <button class="btn btn-secondary" onclick="logout()">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="dashboard-main">
+        <div class="container">
+            <!-- System Health Overview -->
+           
+            <!-- Stats Overview -->
+            <section class="stats-section">
+                <h2>System Statistics</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon total">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <polyline points="14 2 14 8 20 8"/>
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="totalTickets">0</h3>
+                            <p>Total Tickets</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon open">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5z"/>
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="openTickets">0</h3>
+                            <p>Open Tickets</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon breached">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <line x1="12" y1="8" x2="12" y2="12"/>
+                                <line x1="12" y1="16" x2="12.01" y2="16"/>
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="slaBreached">0</h3>
+                            <p>SLA Breached</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon warning">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                                <line x1="12" y1="9" x2="12" y2="13"/>
+                                <line x1="12" y1="17" x2="12.01" y2="17"/>
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="slaWarnings">0</h3>
+                            <p>SLA Warnings</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLA Alerts -->
+            <section class="sla-alerts-section">
+                <h2>SLA Alerts</h2>
+                <div class="alert-tabs">
+                    <button class="tab-btn active" onclick="showTab('warnings')">Warnings</button>
+                    <button class="tab-btn" onclick="showTab('breached')">Breached</button>
+                </div>
+                
+                <div id="warningsTab" class="tab-content active">
+                    <div class="alert-list" id="slaWarningsList">
+                        <p class="loading">Loading SLA warnings...</p>
+                    </div>
+                </div>
+                
+                <div id="breachedTab" class="tab-content">
+                    <div class="alert-list" id="slaBreachedList">
+                        <p class="loading">Loading SLA breaches...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Email Inbox Section -->
+            <section class="email-inbox-section">
+                <div class="section-header">
+                    <h2>Recent Emails</h2>
+                    <div>
+                        <button class="btn btn-primary" onclick="adminDashboard.refreshEmails()">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M23 4v6h-6"/>
+                                <path d="M1 20v-6h6"/>
+                                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+                            </svg><hr>
+                            Fetch Emails
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="email-list" id="emailList">
+                    <div class="loading">Loading emails...</div>
+                </div>
+            </section>
+
+            <!-- Tickets Section -->
+            <section class="tickets-section">
+                <div class="section-header">
+                    <h2>All Tickets</h2>
+                    <div class="filters">
+                        <select id="statusFilter" onchange="filterTickets()">
+                            <option value="">All Status</option>
+                            <option value="Open">Open</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Resolved">Resolved</option>
+                            <option value="Closed">Closed</option>
+                        </select>
+                        <select id="urgencyFilter" onchange="filterTickets()">
+                            <option value="">All Urgency</option>
+                            <option value="High">High</option>
+                            <option value="Medium">Medium</option>
+                            <option value="Low">Low</option>
+                        </select>
+                        <select id="categoryFilter" onchange="filterTickets()">
+                            <option value="">All Categories</option>
+                            <option value="Login">Login</option>
+                            <option value="Network">Network</option>
+                            <option value="Server">Server</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <select id="assignedTeamFilter" onchange="filterTickets()">
+                            <option value="">All Teams</option>
+                            <option value="Identity Management">Identity Management</option>
+                            <option value="Network Operations">Network Operations</option>
+                            <option value="Server Administration">Server Administration</option>
+                            <option value="General Support">General Support</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="table-container">
+                    <table class="tickets-table">
+                        <thead>
+                            <tr>
+                                <th>Ticket ID</th>
+                                <th>User</th>
+                                <th>Subject</th>
+                                <th>Category</th>
+                                <th>Urgency</th>
+                                <th>Status</th>
+                                <th>Assigned Team</th>
+                                <th>SLA Deadline</th>
+                                <th>Time Remaining</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ticketsTableBody">
+                            <tr>
+                                <td colspan="10" class="loading">Loading tickets...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="pagination" id="pagination">
+                    <!-- Pagination will be populated by JavaScript -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Ticket Details Modal -->
+    <div id="ticketModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTicketId">Ticket Details</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Ticket details will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Assign Team Modal -->
+    <div id="assignModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Assign Team</h3>
+                <button class="modal-close" onclick="closeAssignModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="assignForm">
+                    <div class="form-group">
+                        <label for="teamSelect">Select Team:</label>
+                        <select id="teamSelect" required>
+                            <option value="">Choose a team...</option>
+                            <option value="Identity Management">Identity Management</option>
+                            <option value="Network Operations">Network Operations</option>
+                            <option value="Server Administration">Server Administration</option>
+                            <option value="General Support">General Support</option>
+                        </select>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="closeAssignModal()">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Assign</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Container -->
+    <div id="notificationContainer" class="notification-container"></div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>

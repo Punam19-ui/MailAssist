@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <title>AI Email Triage & Auto-Response System</title>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-label="MailAssist logo">
+            <!-- Background -->
+            <rect width="32" height="32" rx="8" fill="#636fa4"/>
+
+            <!-- Envelope Icon -->
+            <path d="M7 11h18v10H7V11z" fill="#ffffff"/>
+            <path d="M7 11l9 6 9-6" stroke="#636fa4" stroke-width="1.5" fill="none"/>
+            </svg>
+            <span>MailAssist</span>
+        </div>
+                        <div class="header-right">
+                    <nav class="nav">
+                        <ul>
+                            <li><a href="#home" class="nav-link active">Home</a></li>
+                            <li><a href="#features" class="nav-link">Features</a></li>
+                            <li><a href="#how-it-works" class="nav-link">How It Works</a></li>
+                        </ul>
+                    </nav>
+                    <div class="header-actions">
+                        <button class="btn" onclick="window.location.href='signin.html'">Sign In</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <h1 class="hero-title">AI-Powered Email Automation</h1>
+                        <p class="hero-description">
+                           Transform your IT helpdesk with intelligent automation. Our system reads emails, generates tickets, and sends replies faster than ever before.
+                        </p>
+                        <div class="hero-actions">
+                           <button class="btn " onclick="window.location.href='signin.html'">Get Started</button>
+                        </div>
+                        
+                    </div>
+                    <div class="hero-visual">
+                     
+                        <div class="dashboard-mockup">
+                            <div class="mockup-header">
+                                <div class="mockup-dots">
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                </div> 
+                                 <div class="mockup-title">MailAssist Dashboard</div>
+                            </div>
+                            <div class="mockup-content">
+                                <div class="email-item high-priority">
+                                    <div class="email-priority"></div>
+                                    <div class="email-content">
+                                        <div class="email-subject">Urgent: AI Decision</div>
+                                        <div class="email-preview">AI Response Ready</div>
+                                    </div>
+                                </div>
+                                <div class="email-item medium-priority">
+                                    <div class="email-priority"></div>
+                                    <div class="email-content">
+                                        <div class="email-subject">Email recieved</div>
+                                        <div class="email-preview">Auto-categorized</div>
+                                    </div>
+                                </div>
+                                <div class="email-item low-priority">
+                                    <div class="email-priority"></div>
+                                    <div class="email-content">
+                                        <div class="email-subject">Ticket Allocation</div>
+                                        <div class="email-preview">Auto-classified</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+       <section id="features" class="features">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Features</h2>
+            <p class="section-description">
+                Everything you need to master your email workflow
+            </p>
+        </div>
+
+        <div class="features-grid">
+
+            <!-- Feature 1 -->
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <!-- Inbox Icon -->
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="4" y="4" width="16" height="16" rx="2"/>
+                        <path d="M22 6l-10 7L2 6"/>
+                    </svg>
+                </div>
+                <h3>Automatic Email Fetching </h3>
+                <p class="feature-description">
+                    Seamlessly connects to your email server to automatically fetch incoming emails without manual intervention.
+                </p>
+            </div>
+
+            <!-- Feature 2 -->
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <!-- AI Classification Icon -->
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M8 12h8"/>
+                        <path d="M12 8v8"/>
+                    </svg>
+                </div>
+                <h3>AI-Based Issue Classification</h3>
+                <p class="feature-description">
+                    Uses artificial intelligence to analyze email content and automatically classify requests.
+                </p>
+            </div>
+
+            <!-- Feature 3 -->
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <!-- Ticket Icon -->
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="4" y="4" width="16" height="16" rx="2"/>
+                        <path d="M9 9h6"/>
+                        <path d="M9 13h6"/>
+                    </svg>
+                </div>
+                <h3>Smart Ticket Creation</h3>
+                <p class="feature-description">
+                    Automatically creates tickets only for complex cases with extracted context and details.
+                </p>
+            </div>
+
+            <!-- Feature 4 -->
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <!-- Alert Icon -->
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M12 8v4"/>
+                        <path d="M12 16h.01"/>
+                    </svg>
+                </div>
+                <h3>Priority & Urgency Detection</h3>
+                <p class="feature-description">
+                    Automatically determines urgency and priority using content confidence scoring.
+                </p>
+            </div>
+
+            <!-- Feature 5 -->
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <!-- Reply Icon -->
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15a4 4 0 0 1-4 4H7l-4 4V5a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/>
+                    </svg>
+                </div>
+                <h3>Auto & Manual Email Replies</h3>
+                <p class="feature-description">
+                    Sends instant AI-generated replies or allows manual responses when required.
+                </p>
+            </div>
+             <div class="feature-card">
+                        <div class="feature-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                            </svg>
+                        </div>
+                        <h3 >Analytics Dashboard</h3>
+                        <p class="feature-description">
+                            Comprehensive insights on email patterns, response times, and productivity metrics.
+                        </p>
+                    </div>
+        </div>
+    </div>
+</section>
+
+
+        <section id="how-it-works" class="how-it-works">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">How It Works</h2>
+                    <p class="section-description">
+                        Get started in three simple steps
+                    </p>
+                </div>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h3 class="step-title">Connect Your Email</h3>
+                            <p class="step-description">
+                                Securely connect your email account with enterprise-grade encryption.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h3 class="step-title">AI Analysis</h3>
+                            <p class="step-description">
+                                Our AI analyzes your email patterns and learns your response preferences.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h3 class="step-title">Enjoy Automation</h3>
+                            <p class="step-description">
+                                Sit back as emails are automatically triaged and responses are generated.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="testimonials" class="testimonials">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">What Our Users Say</h2>
+                    <p class="section-description">
+                        Trusted by professionals worldwide
+                    </p>
+                </div>
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            <p>"MailMind AI has transformed my email management. I save 2 hours daily and never miss important emails."</p>
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">SJ</div>
+                            <div class="author-info">
+                                <div class="author-name">Sarah Johnson</div>
+                                <div class="author-title">CEO, TechStart</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            <p>"The auto-response feature is incredible. It understands my tone perfectly and saves me so much time."</p>
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">MC</div>
+                            <div class="author-info">
+                                <div class="author-name">Michael Chen</div>
+                                <div class="author-title">Product Manager</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            <p>"Best investment for my productivity. The AI categorization is spot-on every single time."</p>
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">EP</div>
+                            <div class="author-info"><br>
+                                <div class="author-name">Emily Parker</div>
+                                <div class="author-title">Freelance Designer</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer" align="center">
+       <p>&copy; 2026 MailAssist. All rights reserved.</p>
+    </footer>
+</body>
+</html>
